@@ -1,0 +1,554 @@
+https://github.com/GoonMaxer123/O-L-Science-Paper-Class.git
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O/L Science – English Medium | Nihal Fernando</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #0a0a14;
+    --navy: #0d1b3e;
+    --blue: #1a3a8f;
+    --accent: #f7c948;
+    --cyan: #2de0f7;
+    --green: #2df7a4;
+    --white: #f5f7ff;
+    --mid: #a0aac8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── STARFIELD ── */
+  #stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(1px 1px at 12% 8%, rgba(255,255,255,.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 34% 22%, rgba(255,255,255,.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 56% 5%, rgba(255,255,255,.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 18%, rgba(255,255,255,.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 91% 30%, rgba(255,255,255,.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 23% 45%, rgba(255,255,255,.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 55%, rgba(255,255,255,.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 44% 70%, rgba(255,255,255,.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 82% 65%, rgba(255,255,255,.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 8% 80%, rgba(255,255,255,.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 90%, rgba(255,255,255,.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 85%, rgba(255,255,255,.7) 0%, transparent 100%);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 60px 20px 80px;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(26,58,143,.55) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(45,224,247,.12) 0%, transparent 60%);
+  }
+
+  /* FREE badge */
+  .free-badge {
+    display: inline-block;
+    background: var(--green);
+    color: #0a2a1a;
+    font-family: 'Syne', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 8px 28px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: pulse-badge 2.4s ease-in-out infinite;
+    box-shadow: 0 0 0 0 rgba(45,247,164,.6);
+  }
+  @keyframes pulse-badge {
+    0%,100% { box-shadow: 0 0 0 0 rgba(45,247,164,.6); }
+    50%      { box-shadow: 0 0 0 18px rgba(45,247,164,0); }
+  }
+
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(.75rem, 2vw, .95rem);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 16px;
+    opacity: 0; animation: fadeUp .6s .2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 8vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    background: linear-gradient(135deg, #ffffff 30%, var(--cyan) 70%, var(--accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0; animation: fadeUp .7s .35s forwards;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--mid);
+    margin-top: 16px; margin-bottom: 10px;
+    opacity: 0; animation: fadeUp .7s .5s forwards;
+  }
+
+  /* ── FIRST MONTH FREE BANNER ── */
+  .month-free {
+    margin: 30px auto 0;
+    max-width: 700px;
+    background: linear-gradient(135deg, #f7c948 0%, #ff8c00 100%);
+    border-radius: 20px;
+    padding: 22px 36px;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    opacity: 0; animation: fadeUp .7s .65s forwards;
+    box-shadow: 0 8px 40px rgba(247,201,72,.35);
+  }
+  .month-free .mf-icon { font-size: 2.2rem; }
+  .month-free .mf-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: #1a0f00;
+    line-height: 1.25;
+  }
+  .month-free .mf-text span {
+    display: block;
+    font-size: .85em;
+    font-weight: 400;
+    font-family: 'DM Sans', sans-serif;
+    color: #3a2000;
+  }
+
+  /* ── FREE SESSION CARD ── */
+  .session-card {
+    margin: 60px auto 0;
+    max-width: 680px;
+    background: rgba(255,255,255,.04);
+    border: 1.5px solid rgba(45,224,247,.25);
+    border-radius: 28px;
+    padding: 40px 44px;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp .8s .8s forwards;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 60px rgba(45,224,247,.08);
+  }
+  .session-card .sc-head {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.1rem, 3vw, 1.45rem);
+    font-weight: 800;
+    color: var(--cyan);
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .session-card .sc-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+  }
+  .session-card .sc-row .icon { font-size: 1.3rem; flex-shrink: 0; line-height: 1.4; }
+  .session-card .sc-row strong { color: var(--accent); }
+
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    padding: 18px 38px;
+    border-radius: 100px;
+    text-decoration: none;
+    margin-top: 30px;
+    transition: transform .22s, box-shadow .22s;
+    box-shadow: 0 8px 30px rgba(37,211,102,.35);
+  }
+  .cta-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(37,211,102,.5); }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative; z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 70px 24px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    margin-bottom: 40px;
+    display: flex; align-items: center; gap: 14px;
+    color: var(--white);
+  }
+  .section-title::after {
+    content: '';
+    flex: 1; height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,.15), transparent);
+  }
+
+  /* ── WHO IS THIS FOR ── */
+  .for-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .for-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 20px;
+    padding: 28px 24px;
+    transition: transform .22s, border-color .22s, box-shadow .22s;
+  }
+  .for-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(247,201,72,.4);
+    box-shadow: 0 12px 40px rgba(247,201,72,.1);
+  }
+  .for-card .fc-icon { font-size: 2.2rem; margin-bottom: 14px; }
+  .for-card p { color: var(--mid); font-size: .97rem; line-height: 1.65; }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .feat {
+    background: rgba(26,58,143,.18);
+    border: 1px solid rgba(45,224,247,.15);
+    border-radius: 18px;
+    padding: 26px 24px;
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: transform .2s, border-color .2s;
+  }
+  .feat:hover { transform: translateY(-4px); border-color: rgba(45,224,247,.4); }
+  .feat .f-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .feat h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 6px; color: var(--cyan); }
+  .feat p { color: var(--mid); font-size: .9rem; line-height: 1.6; }
+
+  /* ── INSTRUCTOR ── */
+  .instructor-card {
+    background: linear-gradient(135deg, rgba(26,58,143,.25) 0%, rgba(13,27,62,.6) 100%);
+    border: 1.5px solid rgba(45,224,247,.2);
+    border-radius: 28px;
+    padding: 44px 48px;
+    display: flex; gap: 40px; align-items: center;
+  }
+  .inst-avatar {
+    width: 110px; height: 110px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.2rem;
+    box-shadow: 0 0 40px rgba(45,224,247,.25);
+  }
+  .inst-info h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.3rem, 3vw, 1.75rem);
+    margin-bottom: 10px;
+  }
+  .inst-info .badge {
+    display: inline-block;
+    background: rgba(247,201,72,.15);
+    border: 1px solid rgba(247,201,72,.35);
+    color: var(--accent);
+    font-size: .82rem; font-weight: 600; letter-spacing: .08em;
+    padding: 5px 14px; border-radius: 100px; margin-bottom: 14px;
+  }
+  .inst-info p { color: var(--mid); line-height: 1.7; font-size: .97rem; }
+
+  /* ── REGISTER ── */
+  .register-section {
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(26,58,143,.35) 0%, transparent 70%);
+    padding: 80px 24px;
+  }
+  .register-section .reg-sub {
+    color: var(--mid); max-width: 520px; margin: 0 auto 14px; font-size: 1.05rem; line-height: 1.7;
+  }
+  .register-section h2 {
+    font-family: 'Syne', sans-serif; font-weight: 900;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, var(--white) 40%, var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .wa-steps {
+    display: flex; flex-direction: column; gap: 10px;
+    max-width: 380px; margin: 28px auto 0; text-align: left;
+  }
+  .wa-step {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-size: .95rem;
+  }
+  .wa-step .step-num {
+    background: var(--accent); color: #1a0f00;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .85rem; flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 36px 20px;
+    color: rgba(160,170,200,.4);
+    font-size: .82rem;
+    border-top: 1px solid rgba(255,255,255,.06);
+    position: relative; z-index: 1;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .65s, transform .65s;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent);
+    position: relative; z-index: 1;
+  }
+
+  /* ── COUNTDOWN ── */
+  .countdown-wrap {
+    display: flex; justify-content: center; gap: 18px; margin: 32px 0 0;
+    flex-wrap: wrap;
+  }
+  .cd-box {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(45,224,247,.2);
+    border-radius: 16px; padding: 18px 22px; min-width: 80px; text-align: center;
+  }
+  .cd-num {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 900;
+    color: var(--cyan); display: block; line-height: 1;
+  }
+  .cd-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); margin-top: 6px; display: block; }
+
+  /* ── FREE MONTH FLOATING RIBBON ── */
+  .ribbon-top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: linear-gradient(90deg, #f7c948, #ff8c00, #f7c948);
+    background-size: 200% 100%; animation: shimmer 3s linear infinite;
+    text-align: center;
+    padding: 10px 16px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(.8rem, 2.5vw, 1rem);
+    color: #1a0f00;
+    letter-spacing: .06em;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+
+  body { padding-top: 44px; }
+
+  @media (max-width: 600px) {
+    .instructor-card { flex-direction: column; text-align: center; padding: 32px 24px; }
+    .session-card { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- Floating Free Ribbon -->
+<div class="ribbon-top">🎉 FIRST MONTH TOTALLY FREE — No Payment Required to Start! 🎉</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="free-badge">🎁 First Month FREE</div>
+  <p class="hero-tag">O/L Exam · December 2026 · Science · English Medium</p>
+  <h1>2026 December<br>Science Paper Class.</h1>
+  <p class="hero-sub">Paper writing · Exam techniques · Past paper practice</p>
+
+  <!-- First Month Free Feature Box -->
+  <div class="month-free">
+    <div class="mf-icon">🆓</div>
+    <div class="mf-text">
+      Your First Month is Completely FREE
+      <span>No commitment. Experience the class, then decide. Zero risk.</span>
+    </div>
+  </div>
+
+  <!-- Free Session Card -->
+  <div class="session-card">
+    <div class="sc-head">🎯 FREE Introductory Session</div>
+    <div class="sc-row"><span class="icon">🏫</span><div><strong>Date:</strong> March 6, 2026 &nbsp;|&nbsp; <strong>Thursday</strong></div></div>
+    <div class="sc-row"><span class="icon">🕢</span><div><strong>Time:</strong> 7:30 PM – 9:30 PM</div></div>
+    <div class="sc-row"><span class="icon">💻</span><div><strong>Platform:</strong> Online via Zoom</div></div>
+    <div class="sc-row"><span class="icon">✅</span><div>Experience the teaching style before you commit — <strong>100% Free!</strong></div></div>
+
+    <a href="https://wa.me/94729309224?text=Hi%2C%20I%20want%20to%20register%20for%20the%20O%2FL%20Science%20class.%20My%20Name%3A%20%0ASchool%3A%20%0AGrade%3A%20" class="cta-btn" target="_blank">
+      <span>📲</span> Register on WhatsApp — FREE
+    </a>
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown-wrap" id="countdown"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHO IS THIS FOR -->
+<section>
+  <h2 class="section-title reveal">🎓 Is This For You?</h2>
+  <p class="reveal" style="color:var(--mid); margin-bottom:32px; font-size:1.05rem;">Are you a Grade 10 or 11 student who...</p>
+  <div class="for-cards">
+    <div class="for-card reveal">
+      <div class="fc-icon">😥</div>
+      <p>Worried about <strong style="color:var(--white)">paper writing</strong> and not scoring the marks you deserve?</p>
+    </div>
+    <div class="for-card reveal">
+      <div class="fc-icon">📗</div>
+      <p>Struggles to write <strong style="color:var(--white)">structured answers in English</strong> during exams?</p>
+    </div>
+    <div class="for-card reveal">
+      <div class="fc-icon">📈</div>
+      <p>Wants to <strong style="color:var(--white)">master exam techniques</strong> and push your marks higher?</p>
+    </div>
+  </div>
+  <p class="reveal" style="margin-top:32px; font-size:1.1rem; text-align:center; color:var(--accent); font-family:'Syne',sans-serif; font-weight:700;">
+    ✅ Then this class is exactly what you need!
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT MAKES THIS DIFFERENT -->
+<section>
+  <h2 class="section-title reveal">✨ What Makes This Class Different?</h2>
+  <div class="features-grid">
+    <div class="feat reveal">
+      <div class="f-icon">🧭</div>
+      <div><h3>Full Curriculum Coverage</h3><p>Covers ALL Grade 10 & 11 Science concepts from scratch — no gaps.</p></div>
+    </div>
+    <div class="feat reveal">
+      <div class="f-icon">🔬</div>
+      <div><h3>Exam Technique Focus</h3><p>Focused exclusively on paper-based exam strategies to maximise marks.</p></div>
+    </div>
+    <div class="feat reveal">
+      <div class="f-icon">⚗️</div>
+      <div><h3>Weekly Paper Practice</h3><p>Regular past paper discussions and timed practice to build confidence.</p></div>
+    </div>
+    <div class="feat reveal">
+      <div class="f-icon">📋</div>
+      <div><h3>Model Answers</h3><p>Structured answer writing training using real model answers.</p></div>
+    </div>
+    <div class="feat reveal">
+      <div class="f-icon">📈</div>
+      <div><h3>Smart Exam Strategies</h3><p>Learn how to read questions, allocate time, and score maximum marks.</p></div>
+    </div>
+    <div class="feat reveal" style="border-color: rgba(247,201,72,.3); background: rgba(247,201,72,.07);">
+      <div class="f-icon">🆓</div>
+      <div><h3 style="color:var(--accent)">First Month FREE</h3><p>Join with zero risk. Your first full month costs absolutely nothing.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INSTRUCTOR -->
+<section>
+  <h2 class="section-title reveal">👨‍🏫 Your Instructor</h2>
+  <div class="instructor-card reveal">
+    <div class="inst-avatar">👨‍🔬</div>
+    <div class="inst-info">
+      <h2>Nihal Fernando</h2>
+      <span class="badge">🏫 Government School Science Teacher</span>
+      <p>A seasoned educator with <strong style="color:var(--white)">15+ years of experience</strong> teaching Science, specialising in exam preparation for O/L students. Known for breaking down complex concepts and building strong paper-writing skills that translate directly into higher marks.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REGISTER -->
+<section class="register-section">
+  <h2 class="reveal">Ready to Start?</h2>
+  <p class="reg-sub reveal">Your O/L Exam is December 2026. The preparation starts <strong style="color:var(--accent)">NOW</strong> — and your first month is <strong style="color:var(--green)">completely FREE.</strong></p>
+
+  <div class="wa-steps reveal">
+    <div class="wa-step"><span class="step-num">1</span> Open WhatsApp and message Nihal Fernando</div>
+    <div class="wa-step"><span class="step-num">2</span> Send your <strong>Name, School Name & Grade</strong></div>
+    <div class="wa-step"><span class="step-num">3</span> Get your Zoom link &amp; join for FREE 🎉</div>
+  </div>
+
+  <a href="https://wa.me/94729309224?text=Hi%2C%20I%20want%20to%20register%20for%20the%20O%2FL%20Science%20class.%20My%20Name%3A%20%0ASchool%3A%20%0AGrade%3A%20" class="cta-btn reveal" target="_blank" style="margin-top:38px; font-size:1.15rem; padding:20px 48px;">
+    <span>💬</span> WhatsApp to Register Now
+  </a>
+
+  <p class="reveal" style="margin-top:20px; color:var(--mid); font-size:.9rem;">
+    📞 +94 72 930 9224 &nbsp;|&nbsp; 📅 Free Session: March 6, 2026 &nbsp;|&nbsp; 🕢 7:30 PM
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 Nihal Fernando – O/L Science Class &nbsp;|&nbsp; All Rights Reserved</p>
+  <p style="margin-top:8px; font-size:.78rem;">🏆 Your O/L is December 2026 – Start preparing today!</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Countdown to March 6
+  function updateCountdown() {
+    const target = new Date('2026-03-06T19:30:00+05:30');
+    const now = new Date();
+    let diff = target - now;
+    if (diff < 0) diff = 0;
+    const days = Math.floor(diff / 86400000);
+    const hrs  = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    const cd = document.getElementById('countdown');
+    cd.innerHTML = `
+      <div class="cd-box"><span class="cd-num">${days}</span><span class="cd-label">Days</span></div>
+      <div class="cd-box"><span class="cd-num">${String(hrs).padStart(2,'0')}</span><span class="cd-label">Hours</span></div>
+      <div class="cd-box"><span class="cd-num">${String(mins).padStart(2,'0')}</span><span class="cd-label">Mins</span></div>
+      <div class="cd-box"><span class="cd-num">${String(secs).padStart(2,'0')}</span><span class="cd-label">Secs</span></div>
+    `;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
